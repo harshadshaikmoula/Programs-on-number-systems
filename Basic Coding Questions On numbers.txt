@@ -1,0 +1,1038 @@
+ 							Basic Coding Questions On numbers
+ 					-----------------------------------------------------------------
+1.Program to print given number is even or odd.
+     Input:2                                         Input:7
+     Output :Even                               Output :odd
+
+Source Code
+===========
+n=int(input())
+if n%2==0:
+    print("Even")
+else:
+    print("Odd")
+
+==============================================================================================================================
+2.Program to find biggest number among three numbers.
+   Input: 2 10 6
+   Output:10 is big
+
+Source Code
+============
+a,b,c=map(int,input().split())
+if a>b and b>c:
+   print(a,"is big")
+elif b>a and b>c:
+   print(b,"is big")
+else:
+   print(c,"is big")
+
+===============================================================================================================================
+
+3.Program to print given number is prime or not.
+   Input:5
+   Output:5 is a prime number
+
+Source Code
+=============
+n=int(input())
+for i in range(2,n):
+   if n%i==0:
+      print(n,"is not prime")
+      break
+else:
+   print(n,"is prime")
+
+================================================================================================================================
+4. Program to print prime numbers is between m and n.
+    Input:10 20
+   Output:11 13 17 19
+
+Source Code
+==============
+def prime(n):
+   if n==0 or n==1:
+      return 0
+   for i in range(2,n):
+      if n%i==0:
+         return 0
+   else:
+      return 1
+s,e=map(int,input().split())
+for  i in range(s,e+1):
+   if prime(i)==1:
+      print(i,end=' ')
+
+================================================================================================================================
+5. Program to count prime numbers is between m and n.
+    Input:10 20
+    Output:4
+
+Sorce Code
+===========
+def prime(n):
+   if n==0 or n==1:
+      return 0
+   for i in range(2,n):
+      if n%i==0:
+         return 0
+   else:
+      return 1
+s,e=map(int,input().split())
+c=0
+for  i in range(s,e+1):
+   if prime(i)==1:
+      c+=1
+print(c)
+
+================================================================================================================================
+6. Program to print sum of prime numbers is between m and n.
+    Input:10 20
+    Output:60
+
+Source code
+============
+def prime(n):
+   if n==0 or n==1:
+      return 0
+   for i in range(2,n):
+      if n%i==0:
+         return 0
+   else:
+      return 1
+s,e=map(int,input().split())
+c=0
+for  i in range(s,e+1):
+   if prime(i)==1:
+      c+=i
+print(c)
+
+=========================================================================================================
+7. Program to print Nth prime number.
+    Input:6
+    Output:13
+
+Source Code
+==============
+def prime(n):
+   for i in range(2,n):
+       if n%i==0:
+         return 0
+   return 1
+n=int(input())
+l=[]
+for i in range(2,n*10):
+   if prime(i)==1:
+      l.append(i)
+print(l[n-1])
+
+===========================================================================================================
+8.Program to check given number is prime or not by performing below steps
+   Step 1:Reverse the given number.
+   Step 2:Check if reversed number is prime or not.
+   Input:13
+   Output:31 is a prime number.
+
+Source Code
+=============
+def prime(n):
+   for i in range(2,n):
+      if n%i==0:
+         return 0
+   return 1
+n=int(input())
+if prime(int(str(n)[::-1]))==1:
+   print(str(n)[::-1],"is prime")
+else:
+   print("not")
+
+=========================================================================================================
+9.Program to print largest and smallest prime factors of a number .
+    Input:56
+    Output:7 2
+   Explanation :Factors of 56 are 1,2,4,7,8,14,28
+                           Among the factors largest prime factor is 7 and smallest prime           factor is 2.
+
+
+Source Code
+=============
+def prime(n):
+   for i in range(2,n):
+      if n%i==0:
+         return 0
+   return 1
+n=int(input())
+l=[]
+for i in range(2,n):
+   if n%i==0:
+      if prime(i)==1:
+         l.append(i)
+print(min(l),max(l))
+ 
+
+=========================================================================================================
+10.Program to check if sum of individual digits of a number is prime or not.
+      Input:29
+      Output:11 is a prime number
+       Input:19
+       Output:10 is not a prime number
+
+Source Code
+=============
+def prime(n):
+   for i in range(2,n):
+      if n%i==0:
+         return 0
+   return 1
+n=int(input())
+sum=0
+for i in str(n):
+   sum+=int(i)
+if prime(sum)==1:
+   print(sum,"is prime")
+else:
+   print(sum,"is not prime")
+
+=================================================================================================
+11.Program to check if a number is prime power or not.
+      Input:16
+      Output:16 is a prime power.
+      Explanation:16 can be represented as (2^4) which is power of 2(i.e 2 prime)
+      Input:45
+      Output:45 is not a prime power.
+
+Source Code
+=============
+
+12.Program to print sum of first n prime numbers.
+      Input:3
+      Output:10
+     Input:6
+     Output:41
+
+Source Code
+=============
+def prime(n):
+   for i in range(2,n):
+      if n%i==0:
+         return 0
+   return 1
+n=int(input())
+l=[]
+sum=0
+for i in range(2,n*10):
+   if prime(i)==1:
+      l.append(i)
+for i in l[:n]:
+   sum+=i
+print(sum)
+
+==============================================================================================
+13.Program to find all prime numbers in the fibanocci sequence up to n terms.
+      Input:10
+      Output:2 3 5 13
+
+Source Code
+=============
+def prime(n):
+   for i in range(2,n):
+      if n%i==0:
+         return 0
+   return 1
+n=int(input())
+a=1
+b=1
+for i in range(2,n):
+   c=a+b
+   a=b
+   b=c
+   if prime(c)==1:
+      print(c,end=' ')
+
+=================================================================================================
+
+14.Program to print twin primes in between given range m and n.
+      Input:1 20
+      Output:(3,5),(5,7),(11,13),(17,19)
+   Explanation: Find all prime numbers in given range.
+                           Find pairs that differ by 2.
+
+Source Code
+============
+def prime(n):
+   for i in range(2,n):
+      if n%i==0:
+         return 0
+   return 1
+n=int(input())
+for i in range(2,n-1):
+   if prime(i)==1 and prime(i+2):
+         print((i,i+2),end=' ')
+ 
+=======================================================================================
+15.Program to find the next prime number.
+      Explanation :
+               Starts from n+1.
+                Check if it is prime or not.
+                Continue step1 and step 2 to until prime number is found.
+     Input:10
+     Output:11
+     Input:13
+     Output:17
+
+Source code
+============
+def nprime(n):
+   for i in range(2,n):
+      if n%i==0:
+         return 0
+   return 1
+n=int(input())
+for i in range(n+1,n+10):
+   if nprime(i)==1:
+      print(i)
+      break
+ 
+=========================================================================================
+16.Program to check given number is Armstrong or not.
+      Input:7
+      Output:7 is Armstrong number.
+
+Source Code
+=============
+n=int(input())
+sum=0
+for i in str(n):
+   sum+=int(i)**len(str(n))
+if sum==n:
+   print("arm")
+else:
+   print('not')
+
+===================================================================================
+17.Program to print all Armstrong numbers from 1 to n.
+      Input:200
+      Output:1 2 3 4 5 6 7 8 9 153.
+
+Source Code
+=============
+def armstrong(n):
+   sum=0
+   for i in str(n):
+      sum+=int(i)**len(str(n))
+   return sum
+
+n=int(input())
+for i in range(1,n+1):
+   if armstrong(i)==i:
+      print(i,end=' ')
+
+======================================================================================
+18.Program to count of Armstrong numbers from 1 to n.
+      Input:200
+      Output:10
+
+Source Code
+============
+
+def armstrong(n):
+   sum=0
+   for i in str(n):
+      sum+=int(i)**len(str(n))
+   return sum
+
+n=int(input())
+c=0
+for i in range(1,n+1):
+   if armstrong(i)==i:
+      c+=1
+print(c)
+
+======================================================================================
+19.Program to print prime numbers from 1 to n armstrong numbers.
+      Input:200
+      Output:2 3 5 7
+
+Source Code
+============
+def prime(n):
+   if n<2:
+      return 0
+   for i in range(2,n):
+      if n%i==0:
+         return 0
+   else:
+      return 1
+def armstrong(n):
+   sum=0
+   for i in str(n):
+      sum+=int(i)**len(str(n))
+   return sum
+
+n=int(input())
+for i in range(1,n+1):
+   if armstrong(i)==i:
+      if prime(i)==1:
+         print(i,end=' ')
+
+==========================================================================================
+20. .Program to print sum of all prime numbers from 1 to n armstrong numbers.
+      Input:200
+      Output:17
+
+Source Code
+=============
+def prime(i):
+   if i<2:
+      return 0
+   for j in range(2,i):
+      if i%j==0:
+         return 0
+   else:
+      return 1
+def armstrong(n):
+   sum=0
+   for i in str(n):
+      sum+=int(i)**len(str(n))
+   return sum
+
+n=int(input())
+sum=0
+for i in range(1,n+1):
+   if armstrong(i)==i:
+      if prime(i)==1:
+         sum+=i
+print(sum)
+
+=============================================================================================
+21.Program to print given number is pronic number or not.
+      Input:12
+      Output:12 is a pronic number.
+
+Source Code
+=============
+n=int(input())
+for i in range(1,n+1):
+   p=i*(i+1)
+   if p==n:
+      print("pronic")
+      break
+   if p>n:
+      print("not pronic")
+      break
+
+=======================================================================================
+22.Program to print all pronic numbers from m to n.
+      Input:20 50
+      Output:20 30 42
+
+Source code
+=============
+def pronic(n):
+   for i in range(1,n+1):
+      p=i*(i+1)
+      if p==n:
+         return 1
+         break
+      if p>n:
+         return 0
+         break
+a,b=map(int,input().split())
+for i in range(a,b+1):
+   if pronic(i)==1:
+      print(i,end=' ')
+
+========================================================================================
+23. Program to print count of all pronic numbers from m to n.
+      Input:20 50
+      Output:3
+
+Source Code
+=============
+def pronic(n):
+   for i in range(1,n+1):
+      p=i*(i+1)
+      if p==n:
+         return 1
+         break
+      if p>n:
+         return 0
+         break
+a,b=map(int,input().split())
+c=0
+for i in range(a,b+1):
+   if pronic(i)==1:
+      c+=1
+print(c)
+
+=========================================================================================
+24.Program to print given number is strong number or not.
+     Input:145
+     Output:145 is a strong number.
+
+Source code
+============
+def fact(n):
+   fact=1
+   for i in range(1,n+1):
+      fact=fact*i
+   return fact
+n=int(input())
+res=0
+for i in str(n):
+   res+=fact(int(i))
+if res==n:
+   print('strong')
+else:
+   print('not strong')
+
+===========================================================================================
+25. Program to print  strong numbers from 1 to n.
+     Input:100000
+     Output:1 2 145 40585
+
+Source Code
+============
+def fact(n):
+   fact=1
+   for i in range(1,n+1):
+      fact=fact*i
+   return fact
+n=int(input())
+res=0
+for i in str(n):
+   res+=fact(int(i))
+if res==n:
+   print('strong')
+else:
+   print('not strong')
+
+=================================================================================================
+26. Program to print count of strong numbers from 1 to n.
+     Input:100000
+     Output:4
+
+Source code
+============
+def fact(n):
+   fact=1
+   for i in range(1,n+1):
+      fact=fact*i
+   return fact
+n=int(input())
+c=0
+for i in range(1,n+1):
+   res=0
+   for j in str(i):
+      res+=fact(int(j))
+   if res==i:
+      c+=1
+print(c)
+
+=================================================================================================
+27.Program to print given number is palindrome or not.
+      Input:1221
+     Output:1221 is a palindrome.
+
+Source code
+=============
+n=int(input())
+if str(n)==str(n)[::-1]:
+   print("palindrome")
+else:
+   print("not palindrome")
+
+=============================================================================================
+28. Program to obtain given number is Palindrome or not
+      Steps to perform
+      Step 1:Read input as number.
+       Step 2:Add number and its reverse.
+       Step 3:Obtain sum is palindrome or not,
+                  if not repeat step-2 until sum  becomes palindrome.
+      Input: 124
+      Output: 545
+
+Source Code
+=============
+n=int(input())
+sum=0
+while str(n)!=str(n)[::-1]:
+   rev=int(str(n)[::-1])
+   sum=n+rev
+   n=sum
+print(n)
+
+========================================================================================
+29. Program to check given string is Palindrome or not
+       Step 1:Read input as string.
+        Step 2:Reverse the string.
+        Step 3:Compare if reversed string is equal to or same as original string.
+             If same print palindrome.
+             Else print not palindrome.
+       Input: madam
+      Output: palindrome
+
+Source Code
+=============
+n=input()
+if n==n[::-1]:
+    print("Palindrome")
+else:
+    print("not plaindrome")
+
+==========================================================================================
+30.Program to check given number is perfect number or not.
+      Input:6
+      Output:6 is a perfect number.
+      Explanation: Factors of 6 except itself are 1 2 3
+                             If sum of factors is equal to given n then, n is perfect number.
+
+Source Code
+============
+n=int(input())
+sum=0
+for i in range(1,(n//2)+1):
+   if n%i==0:
+      sum+=i
+if n==sum:
+   print('perfect')
+else:
+   print("not perfect")
+
+=================================================================================
+31.Program to print all perfect numbers between 1 to n.
+      Input:1000
+      Output:6 28 496
+
+Source Code
+=============
+def perfect(n):
+   sum=0
+   for i in range(1,n):
+      if n%i==0:
+         sum+=i
+   return sum==n
+
+n=int(input())
+for i in range(2,n):
+   if perfect(i)==1:
+      print(i,end=' ')
+
+=================================================================================
+32.  Program to print given number is happy number or not
+       Explanation:A number is called happy if it leads to 1 after
+                           a sequence of   steps wherein each step number
+                           is replaced by the sum of squares of its digit that
+                           is if we start with Happy Number and keep replacing it
+                            with digits square sum, we reach 1.
+
+     Examples :
+
+Input: n = 19
+Output: True
+19 is Happy Number,
+1^2 + 9^2 = 82
+8^2 + 2^2 = 68
+6^2 + 8^2 = 100
+1^2 + 0^2 + 0^2 = 1
+As we reached to 1, 19 is a Happy Number.
+
+Source Code
+==============
+n=int(input())
+l=[]
+while True:
+   sum=0
+   for i in str(n):
+      sum+=int(i)**2
+   if sum==1:
+      print("is happy number")
+      break
+   if sum in l:
+      print("happy number")
+      break
+   else:
+      l.append(i)
+   n=sum
+
+==================================================================================
+33. Program to print given number is magic number or not
+     Explanation : A magic number is a number which is equal to product of
+     sum of individual digits of a number and its reverse.
+     Input:1729
+     Output:1729 is a magic number.
+                   1+7+2+9=19 19*91=1729
+
+Source Code
+============
+n=int(input())
+sum=0
+for i in str(n):
+   sum+=int(i)
+   rev=int(str(sum)[::-1])
+if sum*rev==n:
+   print("magic")
+else:
+   print("not Magic")
+
+=================================================================================
+34.Program to find gcd and lcm of given two numbers.
+       Input:15 25
+       Output:    Gcd:5
+       	          Lcm:75
+
+Source Code
+=============
+import math
+a,b=map(int,input().split())
+gcd=math.gcd(a,b)
+lcm=(a*b)//gcd
+print('gcd:',gcd)
+print('lcm;',lcm)
+
+==========================================================================================
+35.Program to convert Binary number to decimal number.
+      Input:1011
+      Output:11
+
+Source Code
+============
+n=input()
+print(int(n,2))
+
+==================================================================================
+36.Program to convert decimal number to binary number.
+      Input:10
+      Output:1010
+
+Source code
+=============
+n=int(input())
+print(bin(n)[2:])
+
+==================================================================================
+37.Program to check given year is leap year or not.
+     Input:2024
+     Output:2024 is leap year
+    Input:2023
+    Output:2023 is not a leap year
+
+Source Code
+=============
+n=int(input())
+if n%4==0 and n%100!=0 or n%400==0:
+   print(n,"is a leap year")
+else:
+   print(n,"is not leap year")
+
+==================================================================================
+38.Program to find factorial of a number.
+      Input:5
+      Output:120
+
+Source Code:
+==============
+n=int(input())
+fact=1
+for i in range(1,n+1):
+   fact=fact*i
+print(fact)
+
+===================================================================================
+39. Program to generate Fibonacci series up to given number N
+       Input: 10
+       Output: 0 1 1 2 3 5 8
+
+Source Code
+=============
+n=int(input())
+a=0
+b=1
+print(a,b,end=' ')
+for i in range(2,n):
+   c=a+b
+   if c>n:
+      break
+   else:
+      print(c,end=' ')
+   a=b
+   b=c
+
+=======================================================================================
+40. Program to generate Fibonacci series consisting N number of terms
+       Input: 10
+       Output: 0 1 1 2 3 5 8 13 21 34
+
+Source Code
+=============
+n=int(input())
+a=0
+b=1
+print(a,b,end=' ')
+for i in range(2,n):
+   c=a+b
+   print(c,end=' ')
+   a=b
+   b=c
+
+======================================================================================
+41. Program to generate Fibonacci series with only even terms consisting
+        of N number of terms
+         Input: 14
+         Output: 0 2 8 34 144
+
+Source Code
+==============
+n=int(input())
+l=[0,1]
+a=0
+b=1
+for i in range(2,n):
+   c=a+b
+   l.append(c)
+   a=b
+   b=c
+for i in l:
+   if i%2==0:
+      print(i,end=' ')
+
+=======================================================================================
+42. Program to generate Fibonacci series with only odd terms consisting
+       of N number of terms
+        Input: 14
+       Output: 1 1 3 5 13 21 55 89 233
+
+Source Code
+============
+n=int(input())
+l=[0,1]
+a=0
+b=1
+for i in range(2,n):
+   c=a+b
+   l.append(c)
+   a=b
+   b=c
+for i in l:
+   if i%2!=0:
+      print(i,end=' ')
+
+=======================================================================================
+43. Program to print sum of even terms from the  Fibonacci series consisting
+      of N number of terms
+      Input: 10
+      Output: 44
+
+Source Code
+============
+n=int(input())
+l=[0,1]
+a=0
+b=1
+for i in range(2,n):
+   c=a+b
+   l.append(c)
+   a=b
+   b=c
+sum=0
+for i in l:
+   if i%2!=0:
+      sum==i
+print(sum)
+
+==========================================================================================
+44. Program to print sum of odd terms from the Fibonacci series consisting
+      of N number of terms
+       Input: 10
+      Output: 44
+
+Source Code
+============
+n=int(input())
+l=[0,1]
+a=0
+b=1
+for i in range(2,n):
+   c=a+b
+   l.append(c)
+   a=b
+   b=c
+sum=0
+for i in l:
+   if i%2!=0:
+      sum+=i
+print(sum)
+
+==========================================================================================
+45. Program to print maximum term from the Fibonacci series consisting
+       of N number of terms
+        Input: 10
+        Output: 34
+Source Code
+============
+n=int(input())
+l=[0,1]
+a=0
+b=1
+for i in range(2,n):
+   c=a+b
+   l.append(c)
+   a=b
+   b=c
+print(max(l))
+
+============================================================================================
+46. Program to print minimum term from the Fibonacci series consisting
+       of N number of terms
+       Input: 10
+       Output: 0
+Source code
+============
+n=int(input())
+l=[0,1]
+a=0
+b=1
+for i in range(2,n):
+   c=a+b
+   l.append(c)
+   a=b
+   b=c
+print(min(l))
+
+=============================================================================================
+47. Program to print sum of the both min and max term from the
+       Fibonacci series  consisting of N number of terms
+       Input: 10
+       Output: 34
+Source code
+============
+n=int(input())
+l=[0,1]
+a=0
+b=1
+for i in range(2,n):
+   c=a+b
+   l.append(c)
+   a=b
+   b=c
+print(min(l)+max(l))
+
+============================================================================================
+48. Program to print absolute difference  of both min and max term from
+        the Fibonacci series consisting of N number of terms
+         Input: 10
+        Output: 34
+Source code
+============
+n=int(input())
+l=[0,1]
+a=0
+b=1
+for i in range(2,n):
+   c=a+b
+   l.append(c)
+   a=b
+   b=c
+print(abs(min(l)-max(l)))
+
+===============================================================================================
+49. Program to print given number is circular prime or not.
+      Definition: A circular prime is a prime number that remains prime even after
+                           all possible rotations of its digits.
+      Input:197
+      Output:197 is a circular prime
+            Here, possible rotations of 197  are 971,719
+             Since 197,971,719 are prime numbers 197 is a circular prime.
+
+Source Code
+============
+def isprime(n):
+   if n<2:
+      return 0
+   for i in range(2,n):
+      if n%i==0:
+         return 0
+   else:
+      return 1
+
+def iscircular(n):
+   s=str(n)
+   for i in range(len(s)):
+      rot=int(s[i:]+s[:i])
+      if not isprime(n):
+         return 0
+   return 1
+
+n=int(input())
+if iscircular(n)==1:
+   print(n,"is Circular prime")
+else:
+   print(n,"is not circular prime")
+
+
+
+
+lucky Number
+=============
+Sample input:     5
+                  JAMES
+sample output:    1126
+n=int(input())
+s=input()
+lucky=[]
+for i in range(1,n+1):
+    if i%2!=0 or ord(s[i-1])%2!=0:
+        lucky += i*ord(s[i-1])
+print(sum)
+
+
+
+
+
+=========================================================================
+Sample Input:
+---
+abcdef
+2
+1
+
+Sample Output: caecge
+
+Explanation:
+Step1: take 3 inputs from user 1st one is string ,2nd one is no.of forward moves---> x, 3rd one is no.of backward moves --> y
+step2: Indexing starts from 0
+step3: even index elements must follow forward moves x and Odd index elements must follow backward moves y
+ 
+Note:
+======
+Characters must wrap around a-z and A-Z
+
+Source Code
+===========
+n=input()
+x=int(input())
+y=int(input())
+s=[]
+for i in range(0,len(n)):
+    if n[i].islower():
+        if i%2==0:
+            s.append(chr(((ord(n[i])-ord('a')+x) % 26)+ord('a')))
+        else:
+            s.append(chr(((ord(n[i])-ord('a')-y) % 26)+ord('a')))
+    elif n[i].isupper():
+        if i%2==0:
+            s.append(chr(((ord(n[i])-ord('A')+x) % 26)+ord('A')))
+        else:
+            s.append(chr(((ord(n[i])-ord('A')-y) % 26)+ord('A')))
+    else:
+        s.append(n[i])
+print(s)
+
+
+
+
+
+
+
+
+homeSlides, rotes,model,controllers not created at video 55 time:26:00
